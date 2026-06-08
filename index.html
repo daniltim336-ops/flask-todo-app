@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои задачи</title>
+</head>
+<body>
+
+<h1>Мои задачи</h1>
+
+<p>Осталось задач: {{ tasks|selectattr('done', 'equalto', False)|list|length }}</p>
+
+<nav>
+    <a href="/">Все задачи</a> |
+    <a href="/active">Только активные</a> |
+    <a href="/completed">Только выполненные</a> |
+    <a href="/mark_all_done">Выполнить все</a> |
+    <a href="/unmark_all">Отменить все</a>
+</nav>
+
+<form action="/add" method="post">
+    <input type="text" name="task" placeholder="Новая задача">
+    <button type="submit">Добавить</button>
+</form>
+
+<ul>
+    {% for task in tasks %}
+        <li>
+            {% if task.done %}
+                <s>{{ task.text }}</s>
+            {% else %}
+                {{ task.text }}
+            {% endif %}
+            — <small>{{ task.date }}</small>
+            <a href="/toggle/{{ loop.index0 }}">✅ Выполнено</a>
+            <a href="/edit/{{ loop.index0 }}">Редактировать</a>
+            <a href="/delete/{{ loop.index0 }}">Удалить</a>
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
